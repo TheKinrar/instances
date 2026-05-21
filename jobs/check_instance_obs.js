@@ -16,12 +16,12 @@ async function checkInstanceObs(options) {
     instance.latest_obs_check = new Date();
 
     let res = await got.post({
-        url: 'https://http-observatory.security.mozilla.org/api/v1/analyze?'+ querystring.stringify({
+        url: 'https://observatory-api.mdn.mozilla.net/api/v2/scan?'+ querystring.stringify({
             host: instance.name
         })
     }).json();
 
-    if(res.state === 'FINISHED') {
+    if(!res.error) {
         instance.obs_rank = res.grade;
         instance.obs_score = res.score;
 
